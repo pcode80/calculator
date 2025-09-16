@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Calculator Demo</title>
+	<style>
+		body {
+			background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+			font-family: 'Segoe UI', Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+		}
+		.container {
+			max-width: 400px;
+			margin: 60px auto;
+			background: #fff;
+			padding: 32px 24px 24px 24px;
+			border-radius: 16px;
+			box-shadow: 0 4px 24px rgba(44,62,80,0.13);
+		}
+		h1 {
+			text-align: center;
+			color: #283593;
+			margin-bottom: 18px;
+		}
+		.calc {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 12px;
+		}
+		.display {
+			grid-column: 1 / -1;
+			background: #e3f0ff;
+			color: #283593;
+			font-size: 2em;
+			padding: 16px 12px;
+			border-radius: 8px;
+			margin-bottom: 16px;
+			text-align: right;
+			box-shadow: 0 2px 8px rgba(44,62,80,0.09);
+			min-height: 40px;
+		}
+		button {
+			padding: 18px 0;
+			font-size: 1.15em;
+			background: #3949ab;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+			box-shadow: 0 2px 8px rgba(44,62,80,0.09);
+			transition: background 0.2s;
+		}
+		button:hover {
+			background: #283593;
+		}
+		.footer {
+			text-align: center;
+			color: #888;
+			margin-top: 30px;
+			font-size: 0.95em;
+		}
+		.demo {
+			text-align: center;
+			margin: 24px 0 0 0;
+		}
+		.demo a {
+			display: inline-block;
+			background: #283593;
+			color: #fff;
+			font-weight: bold;
+			text-decoration: none;
+			padding: 10px 28px;
+			border-radius: 24px;
+			font-size: 1.1em;
+			box-shadow: 0 2px 8px rgba(40,53,147,0.12);
+			transition: background 0.2s;
+		}
+		.demo a:hover {
+			background: #3949ab;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Calculator</h1>
+		<div class="display" id="display">0</div>
+		<div class="calc">
+			<button onclick="clearDisplay()">C</button>
+			<button onclick="inputValue('(')">(</button>
+			<button onclick="inputValue(')')">)</button>
+			<button onclick="inputValue('/')">&divide;</button>
+			<button onclick="inputValue('7')">7</button>
+			<button onclick="inputValue('8')">8</button>
+			<button onclick="inputValue('9')">9</button>
+			<button onclick="inputValue('*')">&times;</button>
+			<button onclick="inputValue('4')">4</button>
+			<button onclick="inputValue('5')">5</button>
+			<button onclick="inputValue('6')">6</button>
+			<button onclick="inputValue('-')">&minus;</button>
+			<button onclick="inputValue('1')">1</button>
+			<button onclick="inputValue('2')">2</button>
+			<button onclick="inputValue('3')">3</button>
+			<button onclick="inputValue('+')">+</button>
+			<button onclick="inputValue('0')">0</button>
+			<button onclick="inputValue('.')">.</button>
+			<button onclick="backspace()">&#8592;</button>
+			<button onclick="calculate()">=</button>
+		</div>
+		<div class="demo">
+			<span style="font-size:1.15em; font-weight:500;">FOR DEMO</span>
+			&nbsp; <a href="#">CLICK HERE</a>
+		</div>
+		<div class="footer">
+			&copy; 2025 Calculator Demo. All rights reserved.
+		</div>
+	</div>
+	<script>
+		let display = document.getElementById('display');
+		let current = '';
+		function inputValue(val) {
+			if (current === '' && val === '.') return;
+			if (current === '0' && val !== '.') current = '';
+			current += val;
+			display.textContent = current;
+		}
+		function clearDisplay() {
+			current = '';
+			display.textContent = '0';
+		}
+		function backspace() {
+			current = current.slice(0, -1);
+			display.textContent = current || '0';
+		}
+		function calculate() {
+			try {
+				let result = eval(current);
+				display.textContent = result;
+				current = result.toString();
+			} catch {
+				display.textContent = 'Error';
+				current = '';
+			}
+		}
+	</script>
+</body>
+</html>
